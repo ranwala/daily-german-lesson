@@ -5,17 +5,15 @@ A lightweight Python project that uses an LLM (Gemini) to automatically generate
 
 - 1 grammar rule (with description + example)
 - 10 vocabulary words (with articles, verb forms)
-- Output as a Python dictionary
 - Rendered into a clean HTML email template
-- Delivered via your preferred email service (SMTP, Gmail API, SES, etc.)
+- Delivered via your preferred email service (SMTP)
 
 ## Features
 - Generates daily A2-level grammar lessons
 - Provides vocabulary with verb conjugations
 - Uses an LLM with a structured system prompt
-- Automatic cleaning of LLM output (removes ```python fences, text noise, explanations)
+- Automatic cleaning of LLM output
 - Converts lessons into HTML email format
-- Easy to integrate with schedulers (cron, Airflow, GitHub Actions)
 
 ## Requirements
 
@@ -40,7 +38,7 @@ A lightweight Python project that uses an LLM (Gemini) to automatically generate
 ## Configuration
 Create a .env file, and add below:
 - GOOGLE_API_KEY=your_model_key
-- GMAIL_APP_PASSWORD=your app password
+- GMAIL_APP_PASSWORD=your gmail app password
 - GMAIL_SENDER=your@email.com
 - GMAIL_RECEIVERS=target2@email.com,target2@email.com
 
