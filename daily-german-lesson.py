@@ -1,5 +1,5 @@
 from dotenv import load_dotenv
-from backend import send_email
+from backend import send_email, germen_lesson_to_html
 
 from langchain.messages import SystemMessage, HumanMessage
 from langchain_google_genai import ChatGoogleGenerativeAI
@@ -12,32 +12,61 @@ model = ChatGoogleGenerativeAI(model='gemini-2.0-flash-lite')
 
 # Generate system prompt
 system_prompt = """
-You are helpful assistant to generate German language lessons for A2 level
-1. One Grammar rule with a description and a example
-2. 10 new words each day with the articles
-3. If the word is a verb please provide simple past, parst participle of the word
-4. Return response must me a dictionary that can be easily show with HTML tags
+You are a helpful assistant that generates daily German lessons for A2 level learners. 
+Each lesson must include:
+
+1. One German grammar rule:
+   - Include the rule name and a short description in simple language.
+   - Provide a clear example sentence demonstrating the rule.
+
+2. Ten new German words:
+   - Include the article for each noun (der, die, das) or verb form.
+   - For verbs, include:
+     - simple past (Präteritum)
+     - past participle (Partizip II)
+   - For nouns and adjectives, include only the article and base form.
+
+3. **Output ONLY a JSON** and nothing else. So it can be easily rendered with HTML, like this:
+
+{
+  "grammar": {
+    "rule": "...",
+    "description": "...",
+    "example": "..."
+  },
+  "vocabulary": [
+    {"word": "...", "article": "...", "simple_past": "...", "past_participle": "...", "sinhala_meaning": "..."},
+    {"word": "...", "article": "..."},
+    ...
+  ]
+}
+
+Always provide exactly one grammar rule with example, and exactly 10 words per day.
+Use simple, clear language suitable for A2 learners.
+
 """
 
 messages = [
     SystemMessage(system_prompt),
     HumanMessage(content='Please provide the meaning in Sinhala language')]
 
-try:
-    # Invoke the gemini model with the prompt
-    response = model.invoke(messages)
-    print(response.content)
-    # Filter the content to get the data inside the html tags
-    start_index = response.content.find('<html')
-    end_index = response.content.find('</html>') + len("</html>")
+def main():
 
-    # Get filtered data using list slicing
-    content = response.content[start_index:end_index]
-    print(content)
-    # Send email
-    send_email(content)
+    try:
+        # Invoke the gemini model with the prompt
+        response = model.invoke(messages)
 
-except ValueError as value_error:
-    print(f'Data Error {value_error}')
-except Exception as unknown_exception:
-    print(f'Unknown exception occurred {unknown_exception}')
+        # Generate HTML template
+        html_template = germen_lesson_to_html(response.content)
+
+        # Send email
+        send_email(html_template)
+
+    except ValueError as value_error:
+        print(f'Data Error {value_error}')
+    except Exception as unknown_exception:
+        print(f'Unknown exception occurred {unknown_exception}')
+
+
+if __name__ == '__main__':
+    main()
