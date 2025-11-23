@@ -20,10 +20,7 @@ A lightweight Python project that uses an LLM (Gemini) to automatically generate
 ## Requirements
 
 - Python 3.7 or later
-- The following Python packages:
-    - `treepoem`
-    - `string`
-    - `numpy`
+
 
 ## Installation
 
