@@ -76,7 +76,7 @@ def germen_lesson_to_html(content):
 
 def send_email(email_template):
     """ Send an email """
-    user_email = os.getenv("GMAIL_USER")
+    sender_email = os.getenv("GMAIL_SENDER")
     password = os.getenv("GMAIL_APP_PASSWORD")
     receivers = [receiver for receiver in os.getenv("GMAIL_RECEIVERS").split(',')]
 
@@ -86,7 +86,7 @@ def send_email(email_template):
         # Build message
         email_message = EmailMessage()
         email_message['Subject'] = "Daily German A2 Lesson"
-        email_message['From'] = user_email
+        email_message['From'] = sender_email
         email_message['To'] = ','.join(receivers)
 
         # Add HTML body
@@ -99,7 +99,7 @@ def send_email(email_template):
 
         try:
             # Login
-            gmail.login(user_email, password)
+            gmail.login(sender_email, password)
         except smtplib.SMTPAuthenticationError:
             print('Authentication error, try you Gmail app password')
 
