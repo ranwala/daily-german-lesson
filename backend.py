@@ -77,6 +77,7 @@ def germen_lesson_to_html(content):
 def send_email(email_template):
     """ Send an email """
     sender_email = os.getenv("GMAIL_SENDER")
+    print(os.environ.get("GMAIL_SENDER"))
     password = os.getenv("GMAIL_APP_PASSWORD")
     receivers = [receiver for receiver in os.getenv("GMAIL_RECEIVERS").split(',')]
 
